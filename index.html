@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'">
+<title>DevNotes</title>
+<link rel="stylesheet" href="node_modules/@highlightjs/cdn-assets/styles/github-dark.min.css">
+<link rel="stylesheet" href="style.css">
+<body>
+<aside>
+<header><b>&lt;/&gt;</b> DevNotes</header>
+<button id="add">＋ Nouvelle note</button>
+<input id="search" type="search" placeholder="Rechercher une note…" aria-label="Rechercher">
+<h4>Projets <button id="create" title="Créer un projet">＋</button></h4>
+<nav id="projects"></nav>
+<div id="projectActions" hidden>
+<button id="renameProject">Renommer</button>
+<button id="deleteProject">Supprimer</button>
+</div>
+<h4>Notes <span id="count"></span></h4>
+<nav id="notes"></nav>
+</aside>
+<main>
+<section id="workspace">
+<div class="bar"><select id="project" aria-label="Classer dans un projet"></select><small id="status" role="status"></small><button id="download">Exporter .md</button><button id="remove" title="Supprimer la note">Supprimer</button></div>
+<input id="title" placeholder="Sans titre" aria-label="Titre de la note">
+<div class="bar tools"><button id="bold" title="Gras"><strong>G</strong></button><button id="heading" title="Titre">H2</button><button id="code">&lt;/&gt; Code</button>
+<div id="modes"><button data-mode="edit">Écrire</button><button data-mode="both">Scindé</button><button data-mode="read">Aperçu</button></div></div>
+<div id="panes"><textarea id="editor" placeholder="Écris en Markdown…" aria-label="Markdown" spellcheck="false"></textarea><article id="preview"></article></div>
+</section>
+<p id="empty" hidden>Aucune note ici. Crée une nouvelle note ou modifie ta recherche.</p>
+</main>
+<dialog id="modal" aria-labelledby="question">
+<form id="dialogForm">
+<h3 id="question"></h3>
+<p id="details" hidden></p>
+<input required id="projectName" aria-label="Nom du projet" placeholder="Nom du projet" maxlength="100">
+<p id="error" role="alert"></p>
+<button type="button" id="cancel">Annuler</button>
+<button class="active" id="accept">Créer</button>
+</form>
+</dialog>
+<script src="node_modules/markdown-it/dist/browser/markdown-it.umd.min.js"></script>
+<script src="node_modules/@highlightjs/cdn-assets/highlight.min.js"></script>
+<script src="app.js"></script></body></html>

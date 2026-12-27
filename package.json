@@ -1,0 +1,26 @@
+{
+  "name": "devnotes",
+  "version": "1.0.0",
+  "description": "Offline Markdown notes for developers",
+  "scripts": {
+    "test": "node test.cjs && node hub.cjs check",
+    "sync": "node hub.cjs sync",
+    "build": "npm test && node hub.cjs build && node archive.test.cjs"
+  },
+  "keywords": [],
+  "author": "RaptorZenith",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@highlightjs/cdn-assets": "^11.13.0",
+    "markdown-it": "^15.2.2"
+  },
+  "devDependencies": {
+    "fflate": "^0.8.4",
+    "jsdom": "^26.1.0",
+    "semver": "^7.8.6",
+    "sharp": "^0.34.5"
+  },
+  "private": true,
+  "repository": "github:raptorzenith/DevNotes"
+}

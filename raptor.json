@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0",
+  "id": "devnotes",
+  "name": "DevNotes",
+  "version": "1.0.0",
+  "author": "RaptorZenith",
+  "publisher": "RAPTOR",
+  "type": "web",
+  "category": "development",
+  "status": "stable",
+  "channel": "stable",
+  "description": {
+    "fr": "Notes Markdown hors ligne pour développeurs avec coloration syntaxique et classement par projet.",
+    "en": "Offline Markdown notes for developers with syntax highlighting and project folders."
+  },
+  "repository": "raptorzenith/DevNotes",
+  "website": "https://www.raptordev.eu",
+  "license": "ISC",
+  "platforms": [
+    "web"
+  ],
+  "languages": [
+    "fr"
+  ],
+  "assets": {
+    "icon": "assets/raptor/icon.png",
+    "banner": "assets/raptor/banner.png",
+    "cover": "assets/raptor/cover.png",
+    "screenshots": []
+  },
+  "distribution": {
+    "provider": "github-releases",
+    "releaseTag": "v1.0.0",
+    "packages": [
+      {
+        "platform": "web",
+        "format": "zip",
+        "filename": "DevNotes-Web-v1.0.0.zip",
+        "entrypoint": "index.html"
+      }
+    ]
+  },
+  "capabilities": {
+    "portable": true,
+    "installable": false,
+    "launchable": false,
+    "updatable": false,
+    "uninstallable": false,
+    "repairable": false,
+    "requiresAdmin": false,
+    "offline": true
+  },
+  "dependencies": [
+    "Modern browser with localStorage"
+  ],
+  "links": {
+    "documentation": "docs/RAPTOR_HUB.md",
+    "issues": "https://github.com/raptorzenith/DevNotes/issues",
+    "changelog": "CHANGELOG.md",
+    "application": null
+  }
+}

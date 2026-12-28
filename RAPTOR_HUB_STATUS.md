@@ -13,3 +13,7 @@ Vérification du 2026-12-28. Identifiant permanent devnotes. Version 1.0.1, sch�
 [Release publique v1.0.1](https://github.com/raptorzenith/DevNotes/releases/tag/v1.0.1) vérifiée le 28 décembre 2026. Cinq fichiers récupérés, empreintes et manifeste contrôlés. Lancement de l’archive sous Chrome en CI avec profil vierge. Passage 1.0.0 → 1.0.1 → 1.0.0 testé sur les deux ZIP locaux avec stockage simulé, contenu conservé. Aucune installation personnelle utilisée.
 
 ZIP de la release : 182199 octets, SHA-256 ed72fe0c842d2ec305e7b648c18cfb6b60df3edac7bda0d9a923f5d7010f35e8.
+
+## Vérification du 28 décembre 2026
+
+Manifeste conforme au [schéma 1.0](https://github.com/raptorzenith/Raptor-Catalog/blob/fa47584d04c9ca09965f6d0bf7e791e64b98ffaf/schemas/raptor.schema.json). Les tests du Hub couvrent la lecture du répertoire local et sa séparation des paquets signés. La conformité du manifeste ne valide pas les opérations d’installation et de mise à jour depuis le Hub.

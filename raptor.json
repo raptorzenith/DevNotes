@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "id": "devnotes",
   "name": "DevNotes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "RaptorZenith",
   "publisher": "RAPTOR",
   "type": "web",
@@ -30,12 +30,12 @@
   },
   "distribution": {
     "provider": "github-releases",
-    "releaseTag": "v1.0.0",
+    "releaseTag": "v1.0.1",
     "packages": [
       {
         "platform": "web",
         "format": "zip",
-        "filename": "DevNotes-Web-v1.0.0.zip",
+        "filename": "DevNotes-Web-v1.0.1.zip",
         "entrypoint": "index.html"
       }
     ]

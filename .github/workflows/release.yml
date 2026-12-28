@@ -20,6 +20,13 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run build
       - run: cd dist && sha256sum -c SHA256SUMS.txt
+      - name: Capture the offline app in a fresh Chrome profile
+        run: |
+          mkdir -p assets/raptor/screenshots
+          unzip -q dist/*.zip -d "$RUNNER_TEMP/devnotes"
+          google-chrome --headless --user-data-dir="$RUNNER_TEMP/clean-profile" --window-size=1920,1080 --screenshot="$PWD/assets/raptor/screenshots/DevNotes.png" "file://$RUNNER_TEMP/devnotes/index.html"
+          cp assets/raptor/screenshots/DevNotes.png dist/
+          cd dist && sha256sum DevNotes.png >> SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         if: startsWith(github.ref, 'refs/tags/v')
         with:
@@ -45,4 +52,4 @@ jobs:
           sha256sum -c SHA256SUMS.txt
           flags=()
           if [[ "$GITHUB_REF_NAME" == *-* ]]; then flags+=(--prerelease); fi
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "DevNotes $GITHUB_REF_NAME" --notes-file CHANGELOG.md "${flags[@]}" *.zip raptor.json CHANGELOG.md SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "DevNotes $GITHUB_REF_NAME" --notes-file CHANGELOG.md "${flags[@]}" *.zip DevNotes.png raptor.json CHANGELOG.md SHA256SUMS.txt

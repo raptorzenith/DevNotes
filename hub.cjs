@@ -31,6 +31,11 @@ const write=fs.writeFileSync
 const sha=b=>createHash('sha256').update(b).digest('hex')
 const files=['index.html','app.js','style.css','Demarrer.cmd','raptor.json','README.md','README.en.md','CHANGELOG.md','LICENSE','docs/RAPTOR_HUB.md',art+'icon.svg',assets.icon,assets.banner,assets.cover,...libs]
 function check(){
+ assert.equal(manifest.schemaVersion,'1.0')
+ assert.equal(manifest.id,pkg.name)
+ assert.match(manifest.id,/^[a-z0-9]+(-[a-z0-9]+)*$/)
+ for(const field of [manifest.name,manifest.type,manifest.category,manifest.description.fr,manifest.description.en])
+  assert.ok(typeof field==='string' && field.trim() && field.length<2048)
  assert.deepEqual(JSON.parse(content('raptor.json')),manifest)
  const lock=require('./package-lock.json')
  assert.equal(lock.version,v)
@@ -53,6 +58,9 @@ function build(){
  fs.mkdirSync(out,{recursive:true})
  const entries=Object.fromEntries(files.map(p=>[p,read(p)]))
  write(out+filename,zipSync(entries,{level:9,mtime:new Date(2020,0,1)}))
+ const total=Object.values(entries).reduce((sum,b)=>sum+b.length,0)
+ assert.ok(total<32*1024*1024 && read(out+filename).length<32*1024*1024)
+ for(const name of files) assert.ok(/^[A-Za-z0-9@_.-]+(\/[A-Za-z0-9@_.-]+)*$/.test(name) && !name.split('/').includes('..'))
  const unpacked=unzipSync(read(out+filename))
  assert.deepEqual(Object.keys(unpacked).sort(),files.slice().sort())
  for(const path of files) assert.ok(read(path).equals(unpacked[path]),path)
